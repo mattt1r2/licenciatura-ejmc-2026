@@ -3,73 +3,80 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#13242d">
+  <meta name="theme-color" content="#112c2a">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex,nofollow,noarchive">
-  <meta name="description" content="Invitación a las familias para la licenciatura de 8.º básico de la Escuela José Miguel Carrera. Miércoles 9 de diciembre de 2026 a las 10:00 h en Vaquería, San Javier.">
-  <meta property="og:title" content="Licenciatura de 8.º básico · Escuela José Miguel Carrera">
+  <meta name="description" content="Invitación a la licenciatura de 8° básico de la Escuela José Miguel Carrera. Miércoles 9 de diciembre de 2026 a las 10:00 h en Vaquería, San Javier.">
+  <meta property="og:title" content="Licenciatura de 8° básico · Escuela José Miguel Carrera">
   <meta property="og:description" content="Miércoles 9 de diciembre de 2026 · 10:00 h · Vaquería, San Javier.">
   <meta property="og:type" content="website">
-  <title>Licenciatura de 8.º básico · Escuela José Miguel Carrera</title>
+  <title>Licenciatura de 8° básico · Escuela José Miguel Carrera</title>
   <link rel="icon" href="./assets/favicon.png" type="image/png">
   <link rel="preload" href="./assets/cormorant.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./assets/carta.css?v=escudo4">
-  <script src="./assets/carta.js?v=escudo4" defer></script>
-  <script src="./assets/escena.js?v=escudo4" type="module"></script>
+  <link rel="preload" href="./assets/source-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    document.documentElement.dataset.apertura = "cerrado";
+    // También permite leer la carta si no termina de cargar el movimiento.
+    window.setTimeout(function () { delete document.documentElement.dataset.apertura; }, 6200);
+  </script>
+  <link rel="stylesheet" href="./assets/carta.css?v=sobre5">
+  <script src="./assets/sobre.js?v=sobre5" defer></script>
+  <script src="./assets/carta.js?v=sobre5" defer></script>
 </head>
 <body>
-  <a href="#principal" class="skip">Ir a la invitación</a>
-  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="i-fecha" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v5m9-5v5M4 10h16m-12 5h3"/></symbol>
-    <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7"/><path d="M12 6.8v5.4l3.8 2.1"/></symbol>
-    <symbol id="i-lugar" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></symbol>
-    <symbol id="i-imprimir" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 16H4V9h16v7h-3"/><rect x="7" y="14" width="10" height="7" rx=".7"/><path d="M16.5 11.5h.5"/></symbol>
-  </svg>
-  <header class="mast">
-    <div class="institution"><img src="./assets/escudo.webp" alt="" width="49" height="49"><span>Escuela José Miguel Carrera<small>Vaquería · San Javier</small></span></div>
-    <p class="yearmark"><i aria-hidden="true"></i>Generación 2026</p>
-  </header>
-  <main id="principal" tabindex="-1">
-    <article id="carta" class="invitation" aria-labelledby="titulo-carta">
-      <header class="hero">
-        <div class="greeting">
-          <h1 id="titulo-carta">Licenciatura<span>de 8.º básico</span></h1>
-          <div class="recipient"><p id="saludo">Con cariño para</p><p id="nombre-carta">Las familias de octavo básico</p></div>
+  <a href="#carta" class="saltar">Leer la carta</a>
+  <main class="escritorio">
+    <div class="capa capa-fondo" aria-hidden="true">
+      <div id="molde" class="forma"><div class="dorso"></div></div>
+    </div>
+    <div class="capa capa-boca" aria-hidden="true">
+      <div class="forma">
+        <div class="pliegue costado-izq"></div>
+        <div class="pliegue costado-der"></div>
+        <div class="pliegue bolsillo"></div>
+        <div class="rotulo" id="rotulo-sobre">
+          <span>Licenciatura</span>
+          <span class="rotulo-curso">de 8° básico</span>
         </div>
-        <div class="stage" id="escena" aria-hidden="true">
-          <div class="engraving-ring"></div>
-          <div class="sculpture" id="escultura">
-            <picture>
-              <source media="(prefers-reduced-motion: reduce)" srcset="./assets/ceremonia.webp?v=escudo4">
-              <img id="pieza" src="./assets/ceremonia-inicio.webp?v=escudo4" alt="" width="720" height="504" fetchpriority="high">
-            </picture>
-            <canvas id="modelo" width="720" height="504"></canvas>
-          </div>
-        </div>
-      </header>
-      <div class="paper">
-        <div class="facts" aria-label="Datos de la ceremonia">
-          <time class="fact date" datetime="2026-12-09"><span class="big-day" aria-hidden="true">09</span><span><strong>Miércoles</strong><small><span class="sr-only">9 de </span>diciembre de 2026</small></span></time>
-          <div class="fact"><svg aria-hidden="true"><use href="#i-reloj"/></svg><span><strong><time datetime="2026-12-09T10:00:00-03:00">10:00 h</time></strong><small>Inicio de la ceremonia</small></span></div>
-          <div class="fact venue"><svg aria-hidden="true"><use href="#i-lugar"/></svg><span><strong>Escuela José Miguel Carrera</strong><small>Ruta L-30-M, km 10 · Vaquería, San Javier</small></span></div>
-        </div>
-        <div id="estado-carta" class="notice" hidden><p id="aviso" role="status" aria-live="polite"></p><button id="recuperar" type="button" hidden>Reintentar</button></div>
-        <noscript><p class="noscript">Activa JavaScript en el navegador para leer la lista de invitados de tu familia.</p></noscript>
-        <div class="paper-inner">
-          <section class="guests" aria-labelledby="invitados-titulo" hidden><h2 id="invitados-titulo">Personas invitadas</h2><ul id="invitados"></ul></section>
-          <div class="note">
-            <p id="texto-personal">Les invitamos a celebrar con nuestro octavo básico el cierre de sus años de escuela. Será una alegría compartir esta ceremonia con las familias que acompañaron a este curso.</p>
-            <p class="signed">Con cariño,<br><strong>La Dirección y el equipo docente</strong></p>
-          </div>
-          <img class="bookplate" src="./assets/libro-y-vid.webp" alt="" width="300" height="200">
-        </div>
-        <footer class="tools">
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Escuela+Jos%C3%A9+Miguel+Carrera%2C+Vaquer%C3%ADa%2C+San+Javier%2C+Chile" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-lugar"/></svg>Cómo llegar</a>
-          <a href="./ceremonia.ics" download="Licenciatura EJMC 2026.ics"><svg aria-hidden="true"><use href="#i-fecha"/></svg>Guardar fecha</a>
-          <button id="imprimir" type="button" hidden><svg aria-hidden="true"><use href="#i-imprimir"/></svg>Imprimir carta</button>
-        </footer>
       </div>
-    </article>
+    </div>
+    <div class="capa capa-solapa" aria-hidden="true">
+      <div class="forma">
+        <div class="bisagra">
+          <div class="pala reverso"></div>
+          <div class="pala anverso"></div>
+          <div class="lacre"><div class="monograma">JM</div></div>
+        </div>
+      </div>
+    </div>
+    <div id="asiento-carta" class="asiento">
+      <article class="hoja" id="carta" aria-labelledby="titulo-carta" tabindex="-1">
+        <div class="interior">
+          <div class="membrete">
+            <div class="marca"><img src="./assets/escudo.webp" width="58" height="58" alt="Escudo de la Escuela José Miguel Carrera"></div>
+            <h1 id="titulo-carta">Licenciatura <span>de 8° básico</span></h1>
+          </div>
+          <div class="cuerpo">
+            <p class="destino"><span id="saludo">Queridas</span> <strong id="nombre-carta">familias de octavo básico</strong>,</p>
+            <p id="texto-personal">Les invitamos a celebrar la licenciatura de nuestro octavo básico. Nos alegrará compartir este día con quienes han acompañado al curso durante sus años de escuela.</p>
+            <p class="encuentro">Les esperamos el <a href="./ceremonia.ics" download="Licenciatura EJMC 2026.ics" title="Guardar la fecha en el calendario"><time datetime="2026-12-09">miércoles 9 de diciembre de 2026</time></a>, a las <strong><time datetime="2026-12-09T10:00:00-03:00">10:00 h</time></strong>, en la <a href="https://www.google.com/maps/search/?api=1&amp;query=Escuela+Jos%C3%A9+Miguel+Carrera%2C+Vaquer%C3%ADa%2C+San+Javier%2C+Chile" target="_blank" rel="noopener noreferrer" title="Ver la escuela en el mapa">Escuela José Miguel Carrera</a>, ruta L-30-M, km 10, sector Vaquería, San Javier.</p>
+            <section class="convocados" aria-labelledby="titulo-invitados" hidden>
+              <h2 id="titulo-invitados">Personas invitadas</h2>
+              <ul id="invitados" role="list"></ul>
+            </section>
+            <div class="aviso" id="estado-carta" hidden>
+              <p id="aviso" role="status" aria-live="polite"></p>
+              <button id="recuperar" type="button" hidden>Volver a cargar los nombres</button>
+            </div>
+            <noscript><p>Para leer los nombres que incluye el QR de su familia, active JavaScript en el navegador.</p></noscript>
+            <div class="despedida">
+              <p>Con cariño,<br><strong>La Dirección y el equipo docente</strong><br><span>Escuela José Miguel Carrera</span></p>
+              <img src="./assets/libro-y-vid.webp" alt="" width="300" height="200">
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
   </main>
 </body>
 </html>

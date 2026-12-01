@@ -2,10 +2,10 @@
 (() => {
   const get = (id) => document.getElementById(id);
   // Una portada anterior puede seguir en la caché del navegador tras la publicación.
-  if (get("abrir") && !get("estado-carta")) {
+  if (!get("asiento-carta")) {
     const updated = new URL(location.href);
-    if (updated.searchParams.get("edicion") !== "4") {
-      updated.searchParams.set("edicion", "4");
+    if (updated.searchParams.get("edicion") !== "5") {
+      updated.searchParams.set("edicion", "5");
       location.replace(updated.href);
     }
     return;
@@ -25,8 +25,8 @@
 
   function clearGroup(state) {
     card.dataset.carta = state;
-    name.textContent = state === "general" ? "Las familias de octavo básico" : "Su familia";
-    greeting.textContent = "Con cariño para";
+    name.textContent = state === "general" ? "familias de octavo básico" : "familia";
+    greeting.textContent = state === "general" ? "Queridas" : "Querida";
     message.textContent = generalMessage;
     list.replaceChildren();
     guests.hidden = true;
@@ -43,12 +43,11 @@
     });
     list.replaceChildren(...items);
     name.textContent = group.student;
-    greeting.textContent = "Para la familia de";
+    greeting.textContent = "Querida familia de";
     const firstName = group.student.split(" ")[0];
     message.textContent =
-      "Les invitamos a acompañar a " +
-      firstName +
-      " en su licenciatura de octavo básico. Nos alegrará compartir este momento con ustedes, que han sido parte de estos años de escuela.";
+      "Les invitamos a acompañar a " + firstName + " en su licenciatura. " +
+      "Será una alegría compartir este día con ustedes y recordar juntos sus años en la escuela.";
     guests.hidden = false;
     notice.hidden = true;
     retry.hidden = true;
@@ -157,12 +156,5 @@
   window.addEventListener("online", () => {
     if (card.dataset.carta === "sin-conexion") readInvitation();
   });
-  document.querySelector(".skip").addEventListener("click", (event) => {
-    event.preventDefault();
-    get("principal").focus();
-  });
-  const printButton = get("imprimir");
-  printButton.hidden = false;
-  printButton.addEventListener("click", () => window.print());
   readInvitation();
 })();
