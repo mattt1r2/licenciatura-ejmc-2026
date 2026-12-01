@@ -4,8 +4,8 @@
   // Una portada anterior puede seguir en la caché del navegador tras la publicación.
   if (get("abrir") && !get("estado-carta")) {
     const updated = new URL(location.href);
-    if (updated.searchParams.get("edicion") !== "3") {
-      updated.searchParams.set("edicion", "3");
+    if (updated.searchParams.get("edicion") !== "4") {
+      updated.searchParams.set("edicion", "4");
       location.replace(updated.href);
     }
     return;

@@ -2,8 +2,8 @@ const stage = document.getElementById("escena");
 const sculpture = document.getElementById("escultura");
 const canvas = document.getElementById("modelo");
 const poster = document.getElementById("pieza");
-const stillURL = new URL("./ceremonia.webp", import.meta.url).href;
-const movingURL = new URL("./ceremonia-mov.webp", import.meta.url).href;
+const stillURL = new URL("./ceremonia.webp?v=escudo4", import.meta.url).href;
+const movingURL = new URL("./ceremonia-mov.webp?v=escudo4", import.meta.url).href;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const desktop = matchMedia("(hover: hover) and (pointer: fine)");
 const duration = 3.48;
@@ -96,7 +96,7 @@ async function enter() {
       useFallback(true);
       return;
     }
-    const { makeCeremony } = await import("./modelo-ceremonia.js");
+    const { makeCeremony } = await import("./modelo-ceremonia.js?v=escudo4");
     if (current !== generation) return;
     const instance = await makeCeremony(canvas, context);
     if (current !== generation) {

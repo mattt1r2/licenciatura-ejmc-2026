@@ -66,11 +66,11 @@ function canvasMap(width, height, paint) {
 function environment() {
   const map = canvasMap(512, 256, (c, w, h) => {
     const sky = c.createLinearGradient(0, 0, 0, h);
-    sky.addColorStop(0, "#f5e2c9");
-    sky.addColorStop(0.38, "#a8979b");
-    sky.addColorStop(0.55, "#67535d");
-    sky.addColorStop(0.78, "#463843");
-    sky.addColorStop(1, "#50434a");
+    sky.addColorStop(0, "#f2f2df");
+    sky.addColorStop(0.38, "#9aaeb0");
+    sky.addColorStop(0.55, "#53696a");
+    sky.addColorStop(0.78, "#354b48");
+    sky.addColorStop(1, "#3e5145");
     c.fillStyle = sky;
     c.fillRect(0, 0, w, h);
     c.fillStyle = "#fff1d7";
@@ -160,7 +160,7 @@ function letterpress(crest) {
     c.lineWidth = 0.9;
     c.strokeRect(29, 28, w - 58, h - 56);
     c.textAlign = "center";
-    c.fillStyle = "#4f293b";
+    c.fillStyle = "#153d30";
     c.drawImage(crest, w / 2 - 32, 48, 64, 66);
     c.font = "600 55px Georgia, serif";
     c.fillText("Licenciatura", w / 2, 180);
@@ -315,9 +315,9 @@ function makeEnvelope(parent, mats, crest, engraving) {
   const flapGeom = new T.ShapeGeometry(triangle);
   mesh(flap, flapGeom, mats.flap);
   const liningMap = canvasMap(128, 128, (c, w, h) => {
-    c.fillStyle = "#6c354b";
+    c.fillStyle = "#094b1a";
     c.fillRect(0, 0, w, h);
-    c.strokeStyle = "#b88e60";
+    c.strokeStyle = "#bd9f65";
     c.lineWidth = 1.2;
     for (let i = -128; i < 256; i += 24) {
       c.beginPath();
@@ -420,7 +420,7 @@ function makeCap(parent, mats) {
   board.add(
     new T.LineLoop(
       new T.BufferGeometry().setFromPoints(seam),
-      new T.LineBasicMaterial({ color: "#65505e", transparent: true, opacity: 0.65 })
+      new T.LineBasicMaterial({ color: "#526c72", transparent: true, opacity: 0.65 })
     )
   );
   const button = mesh(cap, new T.SphereGeometry(0.077, 20, 10), mats.gold, 0, 0.449, 0);
@@ -592,7 +592,7 @@ export async function makeCeremony(canvas, context, preserve = false) {
   const scene = new T.Scene();
   scene.environment = environment();
   scene.environmentIntensity = 0.52;
-  scene.add(new T.HemisphereLight(0xfff2db, 0x5e425a, 1.1));
+  scene.add(new T.HemisphereLight(0xf6f6e8, 0x3e5a4d, 1.1));
   const key = new T.DirectionalLight(0xffeed7, 2.65);
   key.position.set(-2.3, 4.8, 5.0);
   scene.add(key);
@@ -601,10 +601,10 @@ export async function makeCeremony(canvas, context, preserve = false) {
   Object.assign(key.shadow.camera, { left: -3.3, right: 3.3, top: 3.3, bottom: -3.3, near: 0.1, far: 14 });
   key.shadow.normalBias = 0.014;
   key.shadow.bias = -0.00035;
-  const fill = new T.DirectionalLight(0xe9d7f2, 1.0);
+  const fill = new T.DirectionalLight(0xd8eef3, 1.0);
   fill.position.set(4, 1.2, 2);
   scene.add(fill);
-  const rim = new T.DirectionalLight(0xffc984, 1.75);
+  const rim = new T.DirectionalLight(0xffce89, 1.75);
   rim.position.set(1.8, 4.3, -2.8);
   scene.add(rim);
   const mats = {
@@ -616,11 +616,11 @@ export async function makeCeremony(canvas, context, preserve = false) {
     fold: material("#b49365"),
     gold: material("#c7974e", 0.37, 0.68),
     goldLight: material("#ecbc69", 0.35, 0.59),
-    board: material("#21212d", 0.68),
-    cloth: material("#302737", 0.87),
+    board: material("#13242d", 0.68),
+    cloth: material("#193440", 0.87),
     scroll: material("#f4e2c2", 0.84),
     scrollEdge: material("#a78559", 0.8),
-    silk: material("#893354", 0.39, 0.22)
+    silk: material("#b23322", 0.39, 0.22)
   };
   mats.cloth.side = mats.scroll.side = mats.silk.side = T.DoubleSide;
   const clothMap = weave();
@@ -646,7 +646,7 @@ export async function makeCeremony(canvas, context, preserve = false) {
   });
   const foils = [];
   for (let i = 0; i < 6; i++) {
-    const foil = material(i % 2 ? "#e7ba73" : "#a96f49", 0.31, 0.5);
+    const foil = material(i % 2 ? "#e7ba73" : "#54a0a8", 0.31, 0.5);
     foil.side = T.DoubleSide;
     foil.transparent = true;
     foil.depthWrite = false;
@@ -665,9 +665,9 @@ export async function makeCeremony(canvas, context, preserve = false) {
   }
   const shadow = canvasMap(128, 128, (c, w, h) => {
     const grad = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
-    grad.addColorStop(0, "rgba(23,11,20,.65)");
-    grad.addColorStop(0.48, "rgba(23,11,20,.25)");
-    grad.addColorStop(1, "rgba(23,11,20,0)");
+    grad.addColorStop(0, "rgba(9,24,22,.65)");
+    grad.addColorStop(0.48, "rgba(9,24,22,.25)");
+    grad.addColorStop(1, "rgba(9,24,22,0)");
     c.fillStyle = grad;
     c.fillRect(0, 0, w, h);
   });
