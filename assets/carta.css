@@ -76,7 +76,7 @@ body::after {
   flex-direction: column;
   min-height: 100vh;
   min-height: 100svh;
-  padding: clamp(16px, 3.5svh, 42px) clamp(14px, 3vw, 48px);
+  padding: clamp(10px, 1.5svh, 18px) clamp(14px, 3vw, 48px);
 }
 .asiento { width: min(100%, 1000px); margin: auto; }
 .hoja {
@@ -85,7 +85,7 @@ body::after {
   display: grid;
   align-content: center;
   min-height: min(84svh, 850px);
-  padding: clamp(32px, 4.3vw, 61px) clamp(32px, 7.8vw, 110px);
+  padding: clamp(32px, 3.5vw, 46px) clamp(32px, 7.8vw, 110px);
   border: 1px solid #d8c8a8;
   border-radius: 2px;
   color: var(--tinta);
@@ -112,16 +112,16 @@ body::after {
 }
 .hoja:focus { outline: none; }
 .interior { position: relative; z-index: 1; width: min(100%, 680px); margin: 0 auto; }
-.membrete { text-align: center; margin: 0 0 clamp(23px, 3.2vw, 37px); }
-.marca { display: flex; align-items: center; justify-content: center; gap: 16px; }
-.marca::before, .marca::after {
-  content: "";
-  width: clamp(30px, 5vw, 64px);
-  height: 1px;
-  background: linear-gradient(to right, transparent, #ad955b);
+.membrete { text-align: center; margin: 0 0 clamp(21px, 2.5vw, 29px); }
+.marca { display: flex; align-items: center; justify-content: center; gap: clamp(4px, .65vw, 9px); }
+.escudo-interior { display: block; width: clamp(42px, 4.5vw, 57px); height: auto; }
+.laurel {
+  display: block;
+  width: clamp(49px, 6.4vw, 80px);
+  height: clamp(28px, 3.8vw, 48px);
+  object-fit: contain;
 }
-.marca::after { transform: scaleX(-1); }
-.marca img { display: block; width: clamp(42px, 4.5vw, 57px); height: auto; }
+.laurel-derecho { transform: scaleX(-1); }
 h1 {
   margin: 10px 0 0;
   color: var(--verde);
@@ -182,20 +182,31 @@ h1 span { white-space: nowrap; }
   transform: rotate(45deg);
 }
 .despedida {
-  display: flex;
+  display: grid;
+  grid-template-areas: "frase diploma" "firma diploma";
+  grid-template-columns: minmax(0, 1fr) clamp(126px, 15vw, 182px);
+  gap: 12px clamp(14px, 2.5vw, 30px);
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: clamp(23px, 3.2vw, 37px);
+  margin-top: clamp(19px, 2.1vw, 27px);
   line-height: 1.33;
 }
-.despedida strong { color: var(--verde); }
-.despedida p > span { color: #4e5f50; font-size: .89em; }
-.despedida img {
-  width: clamp(65px, 10vw, 117px);
+.frase {
+  grid-area: frase;
+  align-self: end;
+  padding-inline-start: .62em;
+  border-inline-start: 2px solid #b49250;
+  color: #2e513e;
+  font: 590 clamp(1.37rem, 2vw, 1.75rem)/1.13 var(--display);
+  text-wrap: pretty;
+}
+.firma { grid-area: firma; align-self: start; }
+.firma strong { color: var(--verde); }
+.firma span { color: #4e5f50; font-size: .89em; }
+.diploma {
+  grid-area: diploma;
+  display: block;
+  width: 100%;
   height: auto;
-  flex: 0 0 auto;
-  mix-blend-mode: multiply;
 }
 .aviso, noscript p { margin-top: 1em; color: #63451d; font-size: .95em; }
 .aviso button {
@@ -334,23 +345,22 @@ h1 span { white-space: nowrap; }
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
-.monograma {
-  display: grid;
-  place-items: center;
-  width: 77%;
-  height: 77%;
+.lacre span, .lacre img { grid-area: 1 / 1; }
+.lacre span {
+  color: #735128;
+  font: 650 3.3cqi/1 var(--display);
+  transform: rotate(4deg);
+}
+.lacre img {
+  display: block;
+  position: relative;
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
   border-radius: 50%;
-  border: 2px solid #ae864d;
-  outline: 1px solid #e6c488;
-  outline-offset: 1px;
-  box-shadow: inset 1px 1px 2px #fae3b2, 0 1px 1px #f4d79b;
-  background: linear-gradient(145deg, #efcf8e, #c99f60 75%);
-  font: 620 clamp(20px, 4vw, 58px)/1 var(--display);
-  font-size: 6.2cqi;
-  letter-spacing: -.09em;
-  padding-right: .11em;
-  color: #896237;
-  text-shadow: 0 1px #f4dba3;
+  outline: 1px solid #f4d79b;
+  box-shadow: 0 0 0 2px #a27840, 0 2px 3px 2px #76502766;
+  transform: rotate(4deg);
 }
 
 html[data-apertura] { overflow: hidden; }
@@ -408,7 +418,14 @@ html[data-apertura] { overflow: hidden; }
   .rotulo { top: 61%; font-size: 10.9cqi; }
   .rotulo-curso { margin-top: .19em; font-size: .52em; }
   .lacre { width: 16.8%; }
-  .monograma { border-width: 1px; font-size: 7.8cqi; }
+}
+@media (max-width: 560px) {
+  .despedida {
+    grid-template-areas: "frase frase" "firma diploma";
+    grid-template-columns: minmax(0, 1fr) clamp(76px, 25vw, 116px);
+    gap: 15px 10px;
+  }
+  .firma { align-self: center; }
 }
 @media (max-width: 495px) {
   .convocados ul { grid-template-columns: minmax(0,1fr); row-gap: .15em; }
@@ -431,8 +448,9 @@ html[data-apertura] { overflow: hidden; }
   .aviso button, noscript { display: none !important; }
   .escritorio, .asiento { display: block; width: 100%; min-height: 0; padding: 0; margin: 0; }
   .hoja, [data-apertura] .hoja {
-    display: block;
-    min-height: 0;
+    display: grid;
+    align-content: center;
+    min-height: 250mm;
     padding: 12mm 13mm;
     background: white;
     border: 1px solid #c8b78f;
@@ -445,13 +463,20 @@ html[data-apertura] { overflow: hidden; }
   }
   .hoja::before { inset: 2mm; outline: none; }
   .hoja::after { display: none; }
-  .membrete { margin-bottom: 7mm; }
-  .marca img { width: 13mm; }
+  .membrete { margin-bottom: 10mm; }
+  .escudo-interior { width: 13mm; }
+  .laurel { width: 16mm; height: 9mm; }
   h1 { margin-top: 2mm; font-size: 34pt; }
-  .cuerpo { font-size: 12pt; }
+  .cuerpo { font-size: 13pt; }
   .cuerpo .destino { font-size: 18pt; }
   .convocados ul { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .despedida { margin-top: 7mm; }
-  .despedida img { width: 24mm; }
+  .despedida {
+    grid-template-areas: "frase diploma" "firma diploma";
+    grid-template-columns: 1fr 33mm;
+    gap: 3mm 6mm;
+    margin-top: 5mm;
+    break-inside: avoid;
+  }
+  .frase { font-size: 15pt; }
   .encuentro a { color: var(--tinta); text-decoration: none; }
 }
