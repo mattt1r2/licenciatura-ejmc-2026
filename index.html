@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#27121f">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="description" content="Invitación a la licenciatura de 8.º básico de la Escuela José Miguel Carrera de Vaquería. Miércoles 9 de diciembre de 2026 a las 10:00 h.">
+  <meta property="og:title" content="Licenciatura de 8.º básico · Generación 2026">
+  <meta property="og:description" content="Escuela José Miguel Carrera, Vaquería · Miércoles 9 de diciembre a las 10:00 h.">
+  <meta property="og:type" content="website">
+  <title>Licenciatura de 8.º básico · Escuela José Miguel Carrera</title>
+  <link rel="icon" href="./assets/favicon.png" type="image/png">
+  <link rel="preload" href="./assets/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/carta.css">
+  <script src="./assets/carta.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#principal">Ir a la invitación</a>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 9.5 12 3l9 6.5v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM3.5 10l8.5 6 8.5-6M4 19.5l5.5-5m10.5 5-5.5-5"/></symbol>
+    <symbol id="i-date" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v5m9-5v5M4 10h16m-12 5h3"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m10 6-6 6 6 6M5 12h9a5 5 0 0 1 5 5v2"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 16H4V9h16v7h-3"/><rect x="7" y="14" width="10" height="7" rx=".7"/><path d="M16.5 11.5h.5"/></symbol>
+  </svg>
+  <header class="mast">
+    <div class="institution"><img src="./assets/escudo.webp" alt="" width="52" height="52"><span>Escuela José Miguel Carrera<small>Vaquería · San Javier</small></span></div>
+    <div class="yearmark"><b aria-hidden="true"></b>Generación 2026</div>
+  </header>
+  <main id="principal" tabindex="-1">
+    <section id="portada" class="cover" aria-labelledby="titulo-portada">
+      <div class="cover-main">
+        <div class="cover-copy">
+          <h1 id="titulo-portada">Licenciatura<span>de 8.º básico</span></h1>
+          <div class="dedication"><p id="dedicatoria">Una invitación de nuestra escuela</p><p id="destino">A la comunidad educativa</p></div>
+        </div>
+        <div class="scene" id="escena">
+          <div class="engraved-orbit" aria-hidden="true"><i></i><i></i></div>
+          <div class="object-shadow" aria-hidden="true"></div>
+          <button class="envelope-target" id="sobre" type="button" aria-label="Abrir el sobre de la invitación" aria-controls="carta" disabled>
+            <span class="envelope" aria-hidden="true">
+              <span class="env-base"></span>
+              <span class="liner"></span>
+              <span class="insert"><span class="insert-keyline"></span><img src="./assets/escudo.webp" alt=""><span>Licenciatura</span><small>8.º básico · 2026</small></span>
+              <span class="face face-left"></span><span class="face face-right"></span><span class="face face-bottom"></span>
+              <span class="flap"><span class="flap-top"></span><span class="flap-inside"></span></span>
+              <span class="seal"><span class="seal-metal"><span class="seal-ring"><span class="seal-initials">JM</span></span></span></span>
+              <span class="env-print"><img src="./assets/libro-y-vid.webp" alt=""></span>
+              <span class="env-origin">Vaquería</span>
+            </span>
+          </button>
+        </div>
+        <div class="cover-action">
+          <button type="button" id="abrir" class="primary" aria-controls="carta" disabled><svg aria-hidden="true"><use href="#i-mail"/></svg><span>Abrir invitación</span></button>
+          <p class="notice" id="aviso" role="status" aria-live="polite"></p>
+          <button class="quiet recovery" id="recuperar" type="button" hidden></button>
+          <noscript><p>Activa JavaScript para abrir la carta de tu grupo. Los datos de la ceremonia están al pie de esta página.</p></noscript>
+        </div>
+      </div>
+      <div class="event-strip" aria-label="Datos de la ceremonia">
+        <div class="day"><time datetime="2026-12-09"><span class="daynum">09</span><span><b>Miércoles</b><small>Diciembre de 2026</small></span></time></div>
+        <div><svg aria-hidden="true" class="clock" viewBox="0 0 28 28"><circle cx="14" cy="14" r="10.5"/><path d="M14 7v7l4.5 2.5"/></svg><span><b>10:00 h</b><small>Inicio de la ceremonia</small></span></div>
+        <div><svg aria-hidden="true"><use href="#i-pin"/></svg><span><b>Escuela José Miguel Carrera</b><small>Ruta L-30-M, km 10 · Sector Vaquería</small></span></div>
+      </div>
+    </section>
+    <section id="carta" class="letter-screen" aria-labelledby="nombre-carta" hidden>
+      <div class="letter-tools"><button id="volver" type="button" class="quiet"><svg aria-hidden="true"><use href="#i-back"/></svg>Volver al sobre</button><button id="imprimir" type="button" class="quiet"><svg aria-hidden="true"><use href="#i-print"/></svg>Imprimir carta</button></div>
+      <article class="paper">
+        <div class="paper-mast"><span>Escuela José Miguel Carrera</span><span>Generación 2026</span></div>
+        <div class="letter-head">
+          <div><p class="ceremony-title">Licenciatura<span>de 8.º básico</span></p><p id="saludo">Una invitación para</p><h1 id="nombre-carta" tabindex="-1">Nuestra comunidad</h1></div>
+          <img class="bookplate" src="./assets/libro-y-vid.webp" alt="" width="378" height="252">
+        </div>
+        <div class="letter-copy">
+          <p>La Dirección, el equipo docente y la comunidad educativa de la Escuela José Miguel Carrera tienen el agrado de invitarles a la ceremonia de licenciatura de octavo básico.</p>
+          <p id="texto-personal">Nos alegrará celebrar junto a ustedes lo que este curso ha aprendido y despedir juntos estos años de escuela.</p>
+        </div>
+        <section class="guests" aria-labelledby="invitados-titulo" hidden><h2 id="invitados-titulo">Personas invitadas</h2><ul id="invitados"></ul></section>
+        <div class="letter-event">
+          <div><svg aria-hidden="true"><use href="#i-date"/></svg><div><h2>Fecha y hora</h2><p>Miércoles 9 de diciembre de 2026<br><strong>10:00 h</strong></p><a href="./ceremonia.ics" download="Licenciatura EJMC 2026.ics">Guardar en mi calendario</a></div></div>
+          <div><svg aria-hidden="true"><use href="#i-pin"/></svg><div><h2>Lugar</h2><p>Escuela José Miguel Carrera<br>Ruta L-30-M, km 10, sector Vaquería, San Javier</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Escuela+Jos%C3%A9+Miguel+Carrera%2C+Vaquer%C3%ADa%2C+San+Javier%2C+Chile" target="_blank" rel="noopener noreferrer">Ver en el mapa</a></div></div>
+        </div>
+        <div class="paper-foot"><i aria-hidden="true"></i><span>Vaquería · San Javier</span><i aria-hidden="true"></i></div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

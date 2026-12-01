@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Escuela Jose Miguel Carrera//Licenciatura 2026//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:licenciatura-8-2026@ejmc.cl
+DTSTAMP:20261201T120000Z
+DTSTART:20261209T130000Z
+SUMMARY:Licenciatura de 8.º básico · Escuela José Miguel Carrera
+LOCATION:Escuela José Miguel Carrera\, Ruta L-30-M km 10\, Vaquería\,
+  San Javier
+DESCRIPTION:Ceremonia de licenciatura de la generación 2026.
+END:VEVENT
+END:VCALENDAR
