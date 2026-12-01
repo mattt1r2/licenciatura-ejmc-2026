@@ -80,12 +80,18 @@ body::after {
 }
 .asiento { width: min(100%, 1000px); margin: auto; }
 .hoja {
+  --margen-orla: 7px;
+  --ancho-banda: 9px;
+  --separacion-filete: 7px;
+  --lado-canton: clamp(110px, 17vw, 184px);
+  --verde-orla: #194335;
   position: relative;
   z-index: 3;
   display: grid;
   align-content: center;
   min-height: min(84svh, 850px);
   padding: clamp(32px, 3.5vw, 46px) clamp(32px, 7.8vw, 110px);
+  padding-block-end: max(clamp(32px, 3.5vw, 46px), calc(var(--lado-canton) * .32));
   border: 1px solid #d8c8a8;
   border-radius: 2px;
   color: var(--tinta);
@@ -96,10 +102,10 @@ body::after {
 .hoja::before {
   content: "";
   position: absolute;
-  inset: 13px;
-  border: 1px solid #c6b48c;
-  outline: 1px solid #e5d9bf;
-  outline-offset: 3px;
+  inset: calc(var(--margen-orla) + var(--ancho-banda) + var(--separacion-filete));
+  border: 1px solid #ae9056;
+  outline: 1px solid #ded0af;
+  outline-offset: 2px;
   pointer-events: none;
 }
 .hoja::after {
@@ -111,6 +117,76 @@ body::after {
   pointer-events: none;
 }
 .hoja:focus { outline: none; }
+
+/* La banda está impresa en la hoja; los cuatro cantones giran con el propio papel. */
+.orla {
+  position: absolute;
+  inset: var(--margen-orla);
+  pointer-events: none;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.orla::before, .orla::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.orla::before {
+  border: var(--ancho-banda) solid var(--verde-orla);
+  outline: 1px solid #ac8744;
+  box-shadow: inset 0 0 0 2px #d3af69;
+}
+.orla::after {
+  --ida: repeating-linear-gradient(45deg, transparent 0 5px, #e7c57b99 5.5px 6.2px, transparent 6.8px 12px);
+  --vuelta: repeating-linear-gradient(-45deg, transparent 0 5px, #d0b16d75 5.5px 6.2px, transparent 6.8px 12px);
+  --hilo: calc(var(--ancho-banda) - 4px);
+  inset: 2px;
+  background:
+    var(--ida) center top / 100% var(--hilo), var(--vuelta) center top / 100% var(--hilo),
+    var(--ida) center bottom / 100% var(--hilo), var(--vuelta) center bottom / 100% var(--hilo),
+    var(--ida) left center / var(--hilo) 100%, var(--vuelta) left center / var(--hilo) 100%,
+    var(--ida) right center / var(--hilo) 100%, var(--vuelta) right center / var(--hilo) 100%;
+  background-repeat: no-repeat;
+}
+.canton {
+  position: absolute;
+  z-index: 1;
+  width: var(--lado-canton);
+  height: var(--lado-canton);
+  background: radial-gradient(circle var(--lado-canton) at 100% 100%,
+    transparent 92.8%, #a58042 93%, #edcf8e 94.1%, #b58d47 95.3%,
+    #173f32 95.7%, #224d3d 122%, #163b2f 145%);
+}
+.canton img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.canton.superior { top: 0; }
+.canton.inferior { bottom: 0; }
+.canton.izquierdo { left: 0; }
+.canton.derecho { right: 0; }
+.canton.superior.derecho { transform: scaleX(-1); }
+.canton.inferior.izquierdo { transform: scaleY(-1); }
+.canton.inferior.derecho { transform: scale(-1); }
+.remate {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  width: 48px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #efce88 32% 68%, transparent);
+}
+.remate.superior { top: calc(var(--ancho-banda) / 2); transform: translateX(-50%); }
+.remate.inferior { bottom: calc(var(--ancho-banda) / 2); transform: translateX(-50%); }
+.remate::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--ancho-banda) + 1px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(45deg);
+  border: 1px solid #9e793c;
+  background: linear-gradient(135deg, #f2d998, #b98c42);
+  box-shadow: 0 0 0 1px #ead19b;
+}
 .interior { position: relative; z-index: 1; width: min(100%, 680px); margin: 0 auto; }
 .membrete { text-align: center; margin: 0 0 clamp(21px, 2.5vw, 29px); }
 .marca { display: flex; align-items: center; justify-content: center; gap: clamp(4px, .65vw, 9px); }
@@ -268,6 +344,17 @@ h1 span { white-space: nowrap; }
   clip-path: inherit;
   background: linear-gradient(122deg, #f4e7c9, #f7edd5 45%, #eadab9);
 }
+.estampado-del-sobre { position: absolute; inset: 4.2% 3.3%; pointer-events: none; }
+.estampado-del-sobre::before {
+  content: "";
+  position: absolute;
+  inset: auto 9% 1.3%;
+  height: 1px;
+  background: linear-gradient(90deg, #c4a261, #dac493 25%, #ccb079 50%, #dac493 75%, #c4a261);
+}
+.estampa { position: absolute; bottom: 0; width: 14.5%; height: auto; }
+.estampa.izquierda { left: 0; transform: scaleY(-1); }
+.estampa.derecha { right: 0; transform: scale(-1); }
 .rotulo {
   position: absolute;
   inset: 60.3% 4% auto;
@@ -406,10 +493,13 @@ html[data-apertura] { overflow: hidden; }
   .escritorio { padding: 11px max(8px, 2.3vw) 14px; }
   .asiento { width: 100%; }
   .hoja {
+    --margen-orla: 4px;
+    --ancho-banda: 6px;
+    --separacion-filete: 4px;
+    --lado-canton: clamp(75px, 24vw, 128px);
     min-height: calc(100svh - 25px);
-    padding: 34px clamp(23px, 7.5vw, 46px);
+    padding: clamp(40px, 10vw, 56px) clamp(26px, 8.7vw, 52px) clamp(57px, 16vw, 76px);
   }
-  .hoja::before { inset: 8px; outline-offset: 2px; }
   .membrete { margin-bottom: 24px; }
   h1 { font-size: clamp(2.45rem, 8.5vw, 3.35rem); }
   .cuerpo { font-size: 1.12rem; }
@@ -448,6 +538,10 @@ html[data-apertura] { overflow: hidden; }
   .aviso button, noscript { display: none !important; }
   .escritorio, .asiento { display: block; width: 100%; min-height: 0; padding: 0; margin: 0; }
   .hoja, [data-apertura] .hoja {
+    --margen-orla: 2mm;
+    --ancho-banda: 1.8mm;
+    --separacion-filete: 1.4mm;
+    --lado-canton: 37mm;
     display: grid;
     align-content: center;
     min-height: 250mm;
@@ -461,7 +555,7 @@ html[data-apertura] { overflow: hidden; }
     clip-path: none;
     break-inside: avoid;
   }
-  .hoja::before { inset: 2mm; outline: none; }
+  .hoja::before { outline-offset: .5mm; }
   .hoja::after { display: none; }
   .membrete { margin-bottom: 10mm; }
   .escudo-interior { width: 13mm; }

@@ -20,9 +20,9 @@
     // También permite leer la carta si no termina de cargar el movimiento.
     window.setTimeout(function () { delete document.documentElement.dataset.apertura; }, 6200);
   </script>
-  <link rel="stylesheet" href="./assets/carta.css?v=laureles6">
+  <link rel="stylesheet" href="./assets/carta.css?v=orla7">
   <script src="./assets/sobre.js?v=sobre5" defer></script>
-  <script src="./assets/carta.js?v=laureles6" defer></script>
+  <script src="./assets/carta.js?v=orla7" defer></script>
 </head>
 <body>
   <a href="#carta" class="saltar">Leer la carta</a>
@@ -35,6 +35,10 @@
         <div class="pliegue costado-izq"></div>
         <div class="pliegue costado-der"></div>
         <div class="pliegue bolsillo"></div>
+        <div class="estampado-del-sobre">
+          <img class="estampa izquierda" src="./assets/esquina-de-laurel.webp" width="480" height="480" alt="">
+          <img class="estampa derecha" src="./assets/esquina-de-laurel.webp" width="480" height="480" alt="">
+        </div>
         <div class="rotulo" id="rotulo-sobre">
           <span>Licenciatura</span>
           <span class="rotulo-curso">de 8° básico</span>
@@ -55,6 +59,13 @@
     </div>
     <div id="asiento-carta" class="asiento">
       <article class="hoja" id="carta" aria-labelledby="titulo-carta" tabindex="-1">
+        <div class="orla" id="orla-diploma" aria-hidden="true">
+          <span class="canton superior izquierdo"><img src="./assets/esquina-de-laurel.webp" width="480" height="480" alt=""></span>
+          <span class="canton superior derecho"><img src="./assets/esquina-de-laurel.webp" width="480" height="480" alt=""></span>
+          <span class="canton inferior izquierdo"><img src="./assets/esquina-de-laurel.webp" width="480" height="480" alt=""></span>
+          <span class="canton inferior derecho"><img src="./assets/esquina-de-laurel.webp" width="480" height="480" alt=""></span>
+          <span class="remate superior"></span><span class="remate inferior"></span>
+        </div>
         <div class="interior">
           <div class="membrete">
             <div class="marca">

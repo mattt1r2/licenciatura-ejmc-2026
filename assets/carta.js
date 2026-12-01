@@ -2,10 +2,10 @@
 (() => {
   const get = (id) => document.getElementById(id);
   // Una portada anterior puede seguir en la caché del navegador tras la publicación.
-  if (!get("escudo-del-sello")) {
+  if (!get("orla-diploma")) {
     const updated = new URL(location.href);
-    if (updated.searchParams.get("edicion") !== "6") {
-      updated.searchParams.set("edicion", "6");
+    if (updated.searchParams.get("edicion") !== "7") {
+      updated.searchParams.set("edicion", "7");
       location.replace(updated.href);
     }
     return;
